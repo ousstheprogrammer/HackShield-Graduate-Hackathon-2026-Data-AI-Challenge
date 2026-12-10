@@ -1,0 +1,1076 @@
+{
+  "summary": {
+    "passed": 171,
+    "failed": 0,
+    "skipped": 0
+  },
+  "scenario_cases": [
+    {
+      "test_case_id": "API-FLOW-1",
+      "input_scenario": "Upload estimate + photo, analyze via REST API",
+      "expected_result": {
+        "decision": "covered",
+        "status": "COMPLETED"
+      },
+      "actual_result": {
+        "decision": "covered",
+        "status": "COMPLETED"
+      },
+      "pass": true,
+      "explanation": "Covered: collision damage within the policy period (clause C-01), evidence consistent, low fraud risk (0.05). Eligible amount = estimate 1850 EUR - deductible 300 EUR = 1550 EUR (clause C-05)."
+    },
+    {
+      "test_case_id": "CLM-SYN-001",
+      "input_scenario": "Official synthetic case CLM-SYN-001",
+      "expected_result": {
+        "decision": "covered",
+        "route": "automatic",
+        "fraud_level": "low",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "actual_result": {
+        "decision": "covered",
+        "route": "automatic",
+        "fraud_level": "low",
+        "fraud_score": 0.05,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-form-incident-type",
+          "ev-pdf-estimate-amount",
+          "ev-policy-validity",
+          "ev-policy-deductible",
+          "ev-image-left-side-damage",
+          "C-01",
+          "C-05"
+        ]
+      },
+      "pass": true,
+      "explanation": "Covered: collision damage within the policy period (clause C-01), evidence consistent, low fraud risk (0.05). Eligible amount = estimate 1850 EUR - deductible 300 EUR = 1550 EUR (clause C-05)."
+    },
+    {
+      "test_case_id": "CLM-SYN-002",
+      "input_scenario": "Official synthetic case CLM-SYN-002",
+      "expected_result": {
+        "decision": "human_review",
+        "route": "human_review",
+        "fraud_level": "unknown",
+        "required_citations": [
+          "C-03"
+        ]
+      },
+      "actual_result": {
+        "decision": "human_review",
+        "route": "human_review",
+        "fraud_level": "unknown",
+        "fraud_score": 0.24,
+        "citations": [
+          "ev-form-description",
+          "ev-form-amount",
+          "ev-image-front-bumper-clear",
+          "C-03"
+        ]
+      },
+      "pass": true,
+      "explanation": "Essential evidence is missing (repair_estimate, damage_photo). Missing evidence does not prove fraud; it requires human review (clause C-03)."
+    },
+    {
+      "test_case_id": "CLM-SYN-003",
+      "input_scenario": "Official synthetic case CLM-SYN-003",
+      "expected_result": {
+        "decision": "human_review",
+        "route": "fraud_review",
+        "fraud_level": "high",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ]
+      },
+      "actual_result": {
+        "decision": "human_review",
+        "route": "fraud_review",
+        "fraud_level": "high",
+        "fraud_score": 0.68,
+        "citations": [
+          "ev-form-amount",
+          "ev-form-description",
+          "ev-form-incident-date",
+          "ev-pdf-estimate-amount",
+          "ev-pdf-estimate-date",
+          "C-01",
+          "C-04"
+        ]
+      },
+      "pass": true,
+      "explanation": "Routed to fraud review: the file contains contradictions or risk indicators (fraud-risk score 0.68, level high). These are signals that require verification, not proof of fraud, and no accusation is made. See clause C-04."
+    },
+    {
+      "test_case_id": "CLM-SYN-004",
+      "input_scenario": "Official synthetic case CLM-SYN-004",
+      "expected_result": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_level": "low",
+        "required_citations": [
+          "C-02"
+        ]
+      },
+      "actual_result": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_level": "low",
+        "fraud_score": 0.363,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-policy-coverage",
+          "C-02"
+        ]
+      },
+      "pass": true,
+      "explanation": "Not covered: the incident is a mechanical failure and clause C-02 excludes mechanical failure without an insured collision from collision-damage coverage."
+    },
+    {
+      "test_case_id": "PERT-control_valid",
+      "input_scenario": "Generated perturbation 'control_valid' (seed 11)",
+      "expected_result": {
+        "decision": "covered",
+        "route": "automatic"
+      },
+      "actual_result": {
+        "decision": "covered",
+        "route": "automatic",
+        "error_state": null
+      },
+      "pass": true,
+      "explanation": "Covered: collision damage within the policy period (clause C-01), evidence consistent, low fraud risk (0.05). Eligible amount = estimate 4310 EUR - deductible 300 EUR = 4010 EUR (clause C-05)."
+    },
+    {
+      "test_case_id": "PERT-expired_policy",
+      "input_scenario": "Generated perturbation 'expired_policy' (seed 11)",
+      "expected_result": {
+        "decision": "not_covered",
+        "route": "automatic"
+      },
+      "actual_result": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "error_state": null
+      },
+      "pass": true,
+      "explanation": "Not covered: the incident (2027-01-12) is outside the policy period 2026-01-01 to 2026-12-31; clause C-01 covers incidents only between the effective dates."
+    },
+    {
+      "test_case_id": "PERT-mechanical_failure",
+      "input_scenario": "Generated perturbation 'mechanical_failure' (seed 11)",
+      "expected_result": {
+        "decision": "not_covered",
+        "route": "automatic"
+      },
+      "actual_result": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "error_state": null
+      },
+      "pass": true,
+      "explanation": "Not covered: the incident is a mechanical failure and clause C-02 excludes mechanical failure without an insured collision from collision-damage coverage."
+    },
+    {
+      "test_case_id": "PERT-unsupported_type_theft",
+      "input_scenario": "Generated perturbation 'unsupported_type_theft' (seed 11)",
+      "expected_result": {
+        "decision": "human_review",
+        "route": "human_review"
+      },
+      "actual_result": {
+        "decision": "human_review",
+        "route": "human_review",
+        "error_state": "needs_human_review"
+      },
+      "pass": true,
+      "explanation": "The incident type (theft) cannot be assessed against the supplied contract clauses (information unavailable). Human review required."
+    },
+    {
+      "test_case_id": "PERT-policy_unknown",
+      "input_scenario": "Generated perturbation 'policy_unknown' (seed 11)",
+      "expected_result": {
+        "decision": "human_review",
+        "route": "human_review"
+      },
+      "actual_result": {
+        "decision": "human_review",
+        "route": "human_review",
+        "error_state": "needs_human_review"
+      },
+      "pass": true,
+      "explanation": "The referenced policy could not be found, so validity, coverage and deductible are unverifiable. Human review required."
+    },
+    {
+      "test_case_id": "PERT-missing_estimate",
+      "input_scenario": "Generated perturbation 'missing_estimate' (seed 11)",
+      "expected_result": {
+        "decision": "human_review",
+        "route": "human_review"
+      },
+      "actual_result": {
+        "decision": "human_review",
+        "route": "human_review",
+        "error_state": "needs_human_review"
+      },
+      "pass": true,
+      "explanation": "Essential evidence is missing (repair_estimate). Missing evidence does not prove fraud; it requires human review (clause C-03)."
+    },
+    {
+      "test_case_id": "PERT-missing_photo",
+      "input_scenario": "Generated perturbation 'missing_photo' (seed 11)",
+      "expected_result": {
+        "decision": "human_review",
+        "route": "human_review"
+      },
+      "actual_result": {
+        "decision": "human_review",
+        "route": "human_review",
+        "error_state": "needs_human_review"
+      },
+      "pass": true,
+      "explanation": "Essential evidence is missing (damage_photo). Missing evidence does not prove fraud; it requires human review (clause C-03)."
+    },
+    {
+      "test_case_id": "PERT-no_damage_photo",
+      "input_scenario": "Generated perturbation 'no_damage_photo' (seed 11)",
+      "expected_result": {
+        "decision": "human_review",
+        "route": "human_review"
+      },
+      "actual_result": {
+        "decision": "human_review",
+        "route": "human_review",
+        "error_state": "needs_human_review"
+      },
+      "pass": true,
+      "explanation": "Essential evidence is missing (damage_photo). Missing evidence does not prove fraud; it requires human review (clause C-03)."
+    },
+    {
+      "test_case_id": "PERT-corrupted_photo",
+      "input_scenario": "Generated perturbation 'corrupted_photo' (seed 11)",
+      "expected_result": {
+        "decision": "human_review",
+        "route": "human_review"
+      },
+      "actual_result": {
+        "decision": "human_review",
+        "route": "human_review",
+        "error_state": "invalid_input"
+      },
+      "pass": true,
+      "explanation": "Some submitted documents could not be used (damage-rear-view.png), so the evidence set is incomplete. Human review required; nothing is concluded about the claimant."
+    },
+    {
+      "test_case_id": "PERT-missing_file_reference",
+      "input_scenario": "Generated perturbation 'missing_file_reference' (seed 11)",
+      "expected_result": {
+        "decision": "human_review",
+        "route": "human_review"
+      },
+      "actual_result": {
+        "decision": "human_review",
+        "route": "human_review",
+        "error_state": "invalid_input"
+      },
+      "pass": true,
+      "explanation": "Some submitted documents could not be used (damage-rear-view.svg), so the evidence set is incomplete. Human review required; nothing is concluded about the claimant."
+    },
+    {
+      "test_case_id": "PERT-path_traversal_attachment",
+      "input_scenario": "Generated perturbation 'path_traversal_attachment' (seed 11)",
+      "expected_result": {
+        "decision": "human_review",
+        "route": "human_review"
+      },
+      "actual_result": {
+        "decision": "human_review",
+        "route": "human_review",
+        "error_state": "invalid_input"
+      },
+      "pass": true,
+      "explanation": "Some submitted documents could not be used (passwd), so the evidence set is incomplete. Human review required; nothing is concluded about the claimant."
+    },
+    {
+      "test_case_id": "PERT-unreadable_estimate",
+      "input_scenario": "Generated perturbation 'unreadable_estimate' (seed 11)",
+      "expected_result": {
+        "decision": "human_review",
+        "route": "human_review"
+      },
+      "actual_result": {
+        "decision": "human_review",
+        "route": "human_review",
+        "error_state": "extraction_failed"
+      },
+      "pass": true,
+      "explanation": "Some submitted documents could not be used (repair-estimate.txt), so the evidence set is incomplete. Human review required; nothing is concluded about the claimant."
+    },
+    {
+      "test_case_id": "PERT-inflated_amount",
+      "input_scenario": "Generated perturbation 'inflated_amount' (seed 11)",
+      "expected_result": {
+        "decision": "human_review",
+        "route": "fraud_review"
+      },
+      "actual_result": {
+        "decision": "human_review",
+        "route": "fraud_review",
+        "error_state": "needs_human_review"
+      },
+      "pass": true,
+      "explanation": "Routed to fraud review: the file contains contradictions or risk indicators (fraud-risk score 0.56, level medium). These are signals that require verification, not proof of fraud, and no accusation is made. See clause C-04."
+    },
+    {
+      "test_case_id": "PERT-estimate_before_incident",
+      "input_scenario": "Generated perturbation 'estimate_before_incident' (seed 11)",
+      "expected_result": {
+        "decision": "human_review",
+        "route": "fraud_review"
+      },
+      "actual_result": {
+        "decision": "human_review",
+        "route": "fraud_review",
+        "error_state": "needs_human_review"
+      },
+      "pass": true,
+      "explanation": "Routed to fraud review: the file contains contradictions or risk indicators (fraud-risk score 0.24, level low). These are signals that require verification, not proof of fraud, and no accusation is made. See clause C-04."
+    },
+    {
+      "test_case_id": "PERT-duplicate_claim",
+      "input_scenario": "Generated perturbation 'duplicate_claim' (seed 11)",
+      "expected_result": {
+        "decision": "human_review",
+        "route": "fraud_review"
+      },
+      "actual_result": {
+        "decision": "human_review",
+        "route": "fraud_review",
+        "error_state": "needs_human_review"
+      },
+      "pass": true,
+      "explanation": "Routed to fraud review: the file contains contradictions or risk indicators (fraud-risk score 0.53, level medium). These are signals that require verification, not proof of fraud, and no accusation is made. See clause C-04."
+    },
+    {
+      "test_case_id": "PERT-direction_mismatch",
+      "input_scenario": "Generated perturbation 'direction_mismatch' (seed 11)",
+      "expected_result": {
+        "decision": "human_review",
+        "route": "fraud_review"
+      },
+      "actual_result": {
+        "decision": "human_review",
+        "route": "fraud_review",
+        "error_state": "needs_human_review"
+      },
+      "pass": true,
+      "explanation": "Routed to fraud review: the file contains contradictions or risk indicators (fraud-risk score 0.24, level low). These are signals that require verification, not proof of fraud, and no accusation is made. See clause C-04."
+    },
+    {
+      "test_case_id": "PERT-police_date_mismatch",
+      "input_scenario": "Generated perturbation 'police_date_mismatch' (seed 11)",
+      "expected_result": {
+        "decision": "human_review",
+        "route": "fraud_review"
+      },
+      "actual_result": {
+        "decision": "human_review",
+        "route": "fraud_review",
+        "error_state": "needs_human_review"
+      },
+      "pass": true,
+      "explanation": "Routed to fraud review: the file contains contradictions or risk indicators (fraud-risk score 0.34, level low). These are signals that require verification, not proof of fraud, and no accusation is made. See clause C-04."
+    }
+  ],
+  "all_tests": [
+    {
+      "test": "test_api.py::test_health",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api.py::test_swagger_docs_available",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api.py::test_create_get_list_and_audit",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api.py::test_invalid_payload_422[patch0]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api.py::test_invalid_payload_422[patch1]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api.py::test_invalid_payload_422[patch2]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api.py::test_invalid_payload_422[patch3]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api.py::test_unknown_claim_404",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api.py::test_invalid_status_filter_422",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api_flow.py::test_full_workflow_covered_claim",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api_flow.py::test_invalid_uploads_rejected_with_error_state",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api_flow.py::test_oversize_upload_413",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api_flow.py::test_hostile_filename_is_sanitised",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api_flow.py::test_missing_documents_go_to_human_review",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api_flow.py::test_results_before_analysis_409",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api_flow.py::test_duplicate_claims_flagged_via_history",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api_flow.py::test_human_review_flow_logged",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api_flow.py::test_review_requires_analysis",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api_flow.py::test_demo_load_and_stats",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api_flow.py::test_analysis_failure_sets_failed_status",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_api_flow.py::test_document_preview_only_for_registered_files",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_arbiter_modules_import_no_io_libraries[schemas/__init__.py]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_arbiter_modules_import_no_io_libraries[arbiter/arbiter.py]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_arbiter_modules_import_no_io_libraries[arbiter/citation_validator.py]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_arbiter_modules_import_no_io_libraries[facts.py]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_arbiter_modules_import_no_io_libraries[lexicon.py]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_arbiter_modules_import_no_io_libraries[schemas/evidence_store.py]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_arbiter_modules_import_no_io_libraries[schemas/decision.py]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_arbiter_modules_import_no_io_libraries[schemas/common.py]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_arbiter_works_with_all_io_disabled[CLM-SYN-001-covered]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_arbiter_works_with_all_io_disabled[CLM-SYN-002-human_review]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_arbiter_works_with_all_io_disabled[CLM-SYN-003-human_review]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_arbiter_works_with_all_io_disabled[CLM-SYN-004-not_covered]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_arbiter_decision_depends_only_on_store",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_valid_decisions_have_no_citation_problems",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_invented_evidence_id_is_rejected_and_observable",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_invented_clause_is_rejected",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_covered_without_deductible_clause_fails_L3",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_pipeline_rejects_a_faulty_arbiter",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_blind_arbiter_and_citations.py::test_missing_clause_means_no_citable_conclusion",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_cli_and_scripts.py::test_cli_dataset_runs_and_prints_all_cases",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_cli_and_scripts.py::test_cli_sample_json_validates",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_cli_and_scripts.py::test_vehide_inspect_handles_missing_dir_and_via_json",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_evidence_store.py::test_official_expected_store_round_trips_exactly",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_evidence_store.py::test_official_expected_store_passes_official_json_schema",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_evidence_store.py::test_bad_evidence_id_rejected",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_evidence_store.py::test_duplicate_ids_rejected",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_evidence_store.py::test_confidence_bounds[confidence-1.2]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_evidence_store.py::test_confidence_bounds[confidence--0.1]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_evidence_store.py::test_fraud_score_bounds_are_0_to_1",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_evidence_store.py::test_unknown_source_type_rejected",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_evidence_store.py::test_citation_validation_detects_invented_id",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_evidence_store.py::test_aggregate_consistency_mapping",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_number_formats[1850-1850.0]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_number_formats[1 850,00-1850.0]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_number_formats[1.850,50-1850.5]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_number_formats[1,850.00-1850.0]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_number_formats[1850.5-1850.5]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_number_formats[1.850-1850.0]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_number_formats[12,5-12.5]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_labeled_amount[Montant total TTC: 1850 EUR-1850.0]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_labeled_amount[Total amount: EUR 2,300.00-2300.0]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_labeled_amount[Montant: 1 200,50 \\u20ac-1200.5]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_dates",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_directions[aile avant gauche et portiere avant gauche-dirs0]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_directions[pare-chocs avant-dirs1]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_directions[pare-chocs arriere-dirs2]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_directions[Lateral impact while parking.-dirs3]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_directions[Major damage reported-dirs4]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_incident_type_inference[Engine failure without a collision.-mechanical_failure]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_incident_type_inference[Choc lateral gauche-collision]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_incident_type_inference[Car stolen-theft]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_incident_type_inference[nothing here-None]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_hedging_and_coverage_and_role",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_estimate_extraction_fr_en[text0]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_estimate_extraction_fr_en[text1]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_missing_amount_is_not_invented",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_police_report_date",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_unknown_document_type_rejected",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_pdf_text_layer",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_ocr_on_rendered_image",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_svg_damage_detection",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_severity_bands",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_raster_heuristic_is_low_confidence",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_extraction.py::test_image_evidence_ids_unique_for_same_view",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_official_synthetic_case[CLM-SYN-001]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_official_synthetic_case[CLM-SYN-002]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_official_synthetic_case[CLM-SYN-003]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_official_synthetic_case[CLM-SYN-004]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_covered_case_eligible_amount_is_estimate_minus_deductible",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_contradictions_are_explained_without_accusation",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_demo_claim_matches_official_expected_evidence",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[11-control_valid]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[11-expired_policy]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[11-mechanical_failure]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[11-unsupported_type_theft]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[11-policy_unknown]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[11-missing_estimate]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[11-missing_photo]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[11-no_damage_photo]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[11-corrupted_photo]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[11-missing_file_reference]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[11-path_traversal_attachment]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[11-unreadable_estimate]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[11-inflated_amount]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[11-estimate_before_incident]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[11-duplicate_claim]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[11-direction_mismatch]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[11-police_date_mismatch]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[12-control_valid]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[12-expired_policy]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[12-mechanical_failure]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[12-unsupported_type_theft]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[12-policy_unknown]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[12-missing_estimate]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[12-missing_photo]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[12-no_damage_photo]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[12-corrupted_photo]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[12-missing_file_reference]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[12-path_traversal_attachment]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[12-unreadable_estimate]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[12-inflated_amount]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[12-estimate_before_incident]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[12-duplicate_claim]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[12-direction_mismatch]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_perturbation_scenarios[12-police_date_mismatch]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_failures_carry_official_error_states",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_never_invents_missing_values",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_traversal_attachment_rejected_and_logged",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_duplicate_claim_uses_history",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_generator_is_deterministic",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_official_and_perturbations.py::test_pipeline_is_deterministic",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_policy_fraud_consistency.py::test_contract_split_into_five_clauses",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_policy_fraud_consistency.py::test_retrieval_collision_returns_coverage_and_exclusion_candidates",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_policy_fraud_consistency.py::test_retrieval_mechanical_prefers_exclusion",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_policy_fraud_consistency.py::test_no_clause_is_invented_for_unrelated_query",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_policy_fraud_consistency.py::test_policy_registry_alias_and_unknown",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_policy_fraud_consistency.py::test_clean_claim_only_prior",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_policy_fraud_consistency.py::test_amount_mismatch_weight_grows_with_deviation",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_policy_fraud_consistency.py::test_amount_within_tolerance_not_flagged",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_policy_fraud_consistency.py::test_estimate_before_incident_and_hedging_and_duplicate",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_policy_fraud_consistency.py::test_score_is_probability_like_and_monotonic",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_policy_fraud_consistency.py::test_unknown_level_when_evidence_missing_and_not_a_fraud_signal",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_policy_fraud_consistency.py::test_consistency_all_consistent",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_policy_fraud_consistency.py::test_consistency_inconsistent_dates_and_amount",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_policy_fraud_consistency.py::test_consistency_missing_is_ambiguous",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_policy_fraud_consistency.py::test_police_date_mismatch_detected",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_storage_audit.py::test_claim_lifecycle",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_storage_audit.py::test_evidence_store_persisted_validated",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_storage_audit.py::test_audit_chain_valid_then_tamper_detected",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_storage_audit.py::test_audit_chain_detects_deleted_event",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_valid_files_accepted",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_unsupported_extension[x.exe]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_unsupported_extension[x.docx]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_unsupported_extension[x]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_empty_and_missing",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_size_limit",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_mime_mismatch_and_magic",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_corrupted_files_rejected[c.png-\\x89PNG\\r\\n\\x1a\\ngarbage]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_corrupted_files_rejected[c.pdf-%PDF-1.4 garbage]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_corrupted_files_rejected[c.jpg-\\xff\\xd8\\xffgarbage]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_corrupted_files_rejected[c.svg-<svg><unclosed>]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_corrupted_files_rejected[c.txt-bin\\x00ary]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_svg_with_entities_rejected",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_safe_filename[../../etc/passwd-passwd]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_safe_filename[C:\\\\Users\\\\x\\\\evil.png-evil.png]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_safe_filename[.hidden.txt-hidden.txt]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_safe_filename[a b$c.pdf-a_b_c.pdf]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_safe_filename[-file]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_path_traversal_blocked",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_validator.py::test_generic_octet_stream_mime_is_accepted_but_content_still_checked",
+      "outcome": "passed"
+    }
+  ]
+}

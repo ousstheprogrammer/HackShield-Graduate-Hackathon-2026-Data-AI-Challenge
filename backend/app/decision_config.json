@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "_doc": "Every weight and threshold used by the fraud aggregator, consistency auditor and arbiter. The version is echoed in each decision trace. Thresholds were set while looking at the 4 visible synthetic cases (development set); the generated held-out set was evaluated once afterwards (see docs/methodology.md).",
+  "fraud": {
+    "prior": 0.05,
+    "combination": "noisy_or",
+    "review_threshold": 0.40,
+    "levels": { "medium_from": 0.40, "high_from": 0.60 },
+    "weights": {
+      "amount_mismatch_max": 0.45,
+      "amount_tolerance": 0.10,
+      "amount_saturation": 1.60,
+      "estimate_before_incident": 0.20,
+      "high_amount_eur": 5000,
+      "high_amount": 0.15,
+      "narrative_hedging": 0.10,
+      "duplicate_claim": 0.50,
+      "no_visible_damage": 0.20,
+      "photo_estimate_zone_mismatch": 0.20,
+      "police_date_mismatch": 0.30
+    }
+  },
+  "consistency": { "amount_tolerance": 0.10 },
+  "decision": { "min_confidence": 0.70 }
+}

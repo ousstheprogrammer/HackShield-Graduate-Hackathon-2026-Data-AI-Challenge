@@ -1,0 +1,140 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.05,
+  "fraud_level": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 1550.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-form-incident-type",
+    "ev-pdf-estimate-amount",
+    "ev-policy-validity",
+    "ev-policy-deductible",
+    "ev-image-left-side-damage",
+    "C-01",
+    "C-05"
+  ],
+  "confidence": 0.9,
+  "needs_human_review": false,
+  "explanation": "Covered: collision damage within the policy period (clause C-01), evidence consistent, low fraud risk (0.05). Eligible amount = estimate 1850 EUR - deductible 300 EUR = 1550 EUR (clause C-05).",
+  "error_state": null,
+  "missing_information": [],
+  "contradictions": [],
+  "relevant_clauses": [
+    {
+      "clause_id": "C-01",
+      "title": "Collision damage",
+      "evidence_id": "ev-contract-c-01",
+      "why": "Retrieved for topic 'coverage' (BM25 0.50, TF-IDF cosine 0.40)."
+    },
+    {
+      "clause_id": "C-05",
+      "title": "Deductible",
+      "evidence_id": "ev-contract-c-05",
+      "why": "Retrieved for topic 'deductible' (BM25 1.00, TF-IDF cosine 0.93)."
+    }
+  ],
+  "limitations": [
+    "Preliminary automated assessment, not a legally binding insurance decision.",
+    "Damage analysis uses a transparent heuristic, not a trained vision model."
+  ],
+  "decision_trace": [
+    {
+      "step": 1,
+      "rule": "incident_date_present",
+      "result": "pass",
+      "detail": "Incident date 2026-11-17.",
+      "evidence": [
+        "ev-form-incident-date"
+      ]
+    },
+    {
+      "step": 2,
+      "rule": "policy_found",
+      "result": "pass",
+      "detail": "Policy POL-SYN-AUTO-001 found.",
+      "evidence": [
+        "ev-policy-validity"
+      ]
+    },
+    {
+      "step": 3,
+      "rule": "policy_validity",
+      "result": "pass",
+      "detail": "Incident within the policy period.",
+      "evidence": [
+        "ev-policy-validity"
+      ]
+    },
+    {
+      "step": 4,
+      "rule": "coverage_list",
+      "result": "pass",
+      "detail": "Collision damage is part of the policy coverage.",
+      "evidence": [
+        "ev-policy-coverage"
+      ]
+    },
+    {
+      "step": 5,
+      "rule": "attachments_usable",
+      "result": "pass",
+      "detail": "All attachments were usable.",
+      "evidence": [
+        "ev-form-attachments"
+      ]
+    },
+    {
+      "step": 6,
+      "rule": "evidence_complete",
+      "result": "pass",
+      "detail": "Repair estimate and a damage photo are present.",
+      "evidence": [
+        "ev-pdf-estimate-amount"
+      ]
+    },
+    {
+      "step": 7,
+      "rule": "contradictions_or_risk",
+      "result": "pass",
+      "detail": "consistency=consistent, fraud score=0.05.",
+      "evidence": []
+    },
+    {
+      "step": 8,
+      "rule": "confidence",
+      "result": "pass",
+      "detail": "Lowest extraction confidence 0.9.",
+      "evidence": [
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-pdf-estimate-amount",
+        "ev-policy-validity",
+        "ev-policy-deductible",
+        "ev-image-left-side-damage"
+      ]
+    },
+    {
+      "step": 9,
+      "rule": "ambiguity",
+      "result": "pass",
+      "detail": "All cross-document checks are consistent.",
+      "evidence": []
+    },
+    {
+      "step": 10,
+      "rule": "amount",
+      "result": "pass",
+      "detail": "1850 - 300 = 1550.",
+      "evidence": [
+        "ev-pdf-estimate-amount",
+        "ev-policy-deductible"
+      ]
+    }
+  ],
+  "config_version": "1.0.0",
+  "timestamp": "2026-12-09T17:53:55+00:00",
+  "disclaimer": "Preliminary automated assessment produced by a hackathon prototype on synthetic data. It is not a legally binding insurance decision."
+}

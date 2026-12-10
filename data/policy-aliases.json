@@ -1,0 +1,4 @@
+{
+  "_comment": "ASSUMPTION (team decision, documented in docs/limitations.md): the starter's demo claim references POL-SYN-001, which is absent from policies.json. Its incident date, amount, coverage and deductible are identical to CLM-SYN-001 / POL-SYN-AUTO-001, so we alias it. Remove this file to see the 'policy not found' behaviour.",
+  "aliases": { "POL-SYN-001": "POL-SYN-AUTO-001" }
+}

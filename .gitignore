@@ -11,3 +11,22 @@ participants-github.csv
 invite-results-*.csv
 HackShield-2026-Data-AI-participants.xlsx
 participants-email-list*.txt
+# --- AutoClaim Intelligence additions ---
+.venv/
+venv/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+backend/var/
+*.db
+*.sqlite3
+# Large third-party datasets: never commit (license + size)
+data/vehide/image/
+data/vehide/*.json
+data/vehide/*.zip
+data/external/
+models/*.pt
+models/*.pth
+models/*.onnx
+frontend/dist/

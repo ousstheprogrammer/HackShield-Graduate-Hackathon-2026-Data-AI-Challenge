@@ -1,3 +1,5 @@
+> **Team *The Infinite Loops* solution (AutoClaim Intelligence): see [README_AUTOCLAIM.md](README_AUTOCLAIM.md) for installation, execution, results and limitations.**
+
 # VeriClaim Hackathon
 
 VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.

@@ -1,0 +1,45 @@
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                                Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------
+app/__init__.py                         1      0   100%
+app/api/__init__.py                     0      0   100%
+app/arbiter/__init__.py                 0      0   100%
+app/arbiter/arbiter.py                 96     13    86%   66-67, 83, 106-110, 155-156, 162-163, 169-170
+app/arbiter/citation_validator.py      39      4    90%   28, 35, 40, 42
+app/audit/__init__.py                   1      0   100%
+app/audit/trail.py                     37      0   100%
+app/cli.py                             33     33     0%   8-50
+app/config.py                          21      0   100%
+app/consistency/__init__.py             0      0   100%
+app/consistency/auditor.py             61      1    98%   26
+app/contract/__init__.py                0      0   100%
+app/contract/parser.py                 19      0   100%
+app/contract/reasoner.py               17      2    88%   36-37
+app/contract/retriever.py              43      0   100%
+app/facts.py                           93      0   100%
+app/fraud/__init__.py                   0      0   100%
+app/fraud/aggregator.py                44      0   100%
+app/ingestion/__init__.py               0      0   100%
+app/ingestion/loader.py                59      0   100%
+app/ingestion/validator.py             86      3    97%   103, 110, 116
+app/letter/__init__.py                  0      0   100%
+app/letter/drafter.py                  14      0   100%
+app/lexicon.py                        115     15    87%   18, 28-29, 94, 115, 121, 125, 149, 163-169
+app/main.py                           217      4    98%   98, 232, 272-273
+app/orchestrator.py                   164      4    98%   78, 157-159, 185
+app/pdflib.py                           8      2    75%   10-11
+app/schemas/__init__.py                 2      0   100%
+app/schemas/common.py                  29      0   100%
+app/schemas/contract_check.py           8      0   100%
+app/schemas/decision.py                28      0   100%
+app/schemas/evidence_store.py          86      1    99%   93
+app/specialists/__init__.py             0      0   100%
+app/specialists/image_agent.py        127     26    80%   40, 45-51, 81-94, 106-107, 110-112
+app/specialists/text_agents.py         95     16    83%   65, 78, 81-84, 88-96, 140
+app/storage/__init__.py                 1      0   100%
+app/storage/sqlite.py                  87      0   100%
+-----------------------------------------------------------------
+TOTAL                                1631    124    92%
+Coverage JSON written to file ../reports/coverage.json
+171 passed, 1 warning in 13.51s
